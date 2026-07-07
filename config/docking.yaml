@@ -1,0 +1,12 @@
+docking_controller:
+  ros__parameters:
+    docking_duration_sec: 2.5
+    final_position_error: 0.025
+    final_yaw_error: 0.015
+    tolerance_position_m: 0.05
+    tolerance_yaw_rad: 0.04
+    max_linear_speed_mps: 0.15
+    max_angular_speed_rps: 0.25
+    perception_timeout_sec: 1.0
+    fail_first_goal: false
+

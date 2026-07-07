@@ -1,0 +1,22 @@
+task_orchestrator:
+  ros__parameters:
+    auto_start: true
+    allow_mock_navigation: true
+    mock_navigation_duration_sec: 2.0
+    mission_id: "demo_tote_delivery"
+    event_log_root: "logs"
+    pickup_station_id: "pickup_dock"
+    workcell_station_id: "workcell_dock"
+    tote_id: "tote_001"
+    navigation_retry_limit: 1
+    docking_retry_limit: 1
+    manipulation_retry_limit: 1
+    pickup_pose:
+      x: 3.0
+      y: 0.0
+      yaw: 0.0
+    workcell_pose:
+      x: 7.0
+      y: 2.0
+      yaw: 1.5708
+

@@ -1,0 +1,7 @@
+health_monitor:
+  ros__parameters:
+    camera_min_fps: 5.0
+    cmd_vel_min_rate_hz: 2.0
+    stale_topic_timeout_sec: 2.0
+    simulated_battery_percent: 92.0
+

@@ -1,0 +1,14 @@
+fault_injector:
+  ros__parameters:
+    enabled: false
+    dynamic_obstacle:
+      enabled: false
+      trigger_state: "NAVIGATE_TO_WORKCELL"
+      duration_sec: 8.0
+    camera_dropout:
+      enabled: false
+      duration_sec: 5.0
+    manipulation_failure:
+      enabled: false
+      fail_first_pick: true
+

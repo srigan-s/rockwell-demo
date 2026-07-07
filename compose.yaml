@@ -1,0 +1,24 @@
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./logs:/workspace/dock_to_workcell/logs
+    command: ros2 launch dock_to_workcell_bringup simulation.launch.py headless:=true auto_start:=false
+
+  demo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./logs:/workspace/dock_to_workcell/logs
+    command: ros2 launch dock_to_workcell_bringup demo_normal.launch.py headless:=true start_nav2:=false
+
+  fault-demo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./logs:/workspace/dock_to_workcell/logs
+    command: ros2 launch dock_to_workcell_bringup demo_fault_recovery.launch.py headless:=true start_nav2:=false

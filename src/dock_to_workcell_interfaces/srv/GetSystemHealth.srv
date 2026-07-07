@@ -1,0 +1,8 @@
+---
+bool healthy
+string summary
+float64 localization_quality
+float64 battery_percent
+float64 camera_fps
+float64 cmd_vel_rate_hz
+

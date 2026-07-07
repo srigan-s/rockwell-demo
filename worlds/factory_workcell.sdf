@@ -1,0 +1,113 @@
+<?xml version="1.0" ?>
+<sdf version="1.10">
+  <world name="factory_workcell">
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light name="overhead_light" type="directional">
+      <pose>0 0 8 0 0 -0.4</pose>
+      <diffuse>0.9 0.9 0.85 1</diffuse>
+      <direction>-0.2 0.2 -1</direction>
+    </light>
+
+    <model name="factory_floor">
+      <static>true</static>
+      <link name="floor">
+        <collision name="collision">
+          <geometry><box><size>10 6 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10 6 0.05</size></box></geometry>
+          <material><diffuse>0.52 0.55 0.57 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="inventory_station">
+      <static>true</static>
+      <pose>3 0.8 0.45 0 0 0</pose>
+      <link name="station">
+        <collision name="collision"><geometry><box><size>1.2 0.45 0.9</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.45 0.9</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pickup_apriltag_panel">
+      <static>true</static>
+      <pose>3 0.52 0.82 0 0 0</pose>
+      <link name="tag">
+        <visual name="panel">
+          <geometry><box><size>0.34 0.02 0.34</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="tag_center">
+          <pose>0 -0.012 0 0 0 0</pose>
+          <geometry><box><size>0.18 0.01 0.18</size></box></geometry>
+          <material><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="assembly_workcell">
+      <static>true</static>
+      <pose>7 2.1 0.45 0 0 0</pose>
+      <link name="station">
+        <collision name="collision"><geometry><box><size>1.4 0.5 0.9</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.4 0.5 0.9</size></box></geometry>
+          <material><diffuse>0.38 0.42 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="delivery_apriltag_panel">
+      <static>true</static>
+      <pose>7 1.78 0.82 0 0 0</pose>
+      <link name="tag">
+        <visual name="panel">
+          <geometry><box><size>0.34 0.02 0.34</size></box></geometry>
+          <material><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="tag_center">
+          <pose>0 -0.012 0 0 0 0</pose>
+          <geometry><box><size>0.10 0.01 0.25</size></box></geometry>
+          <material><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tote_001">
+      <pose>2.8 0.2 0.18 0 0 0</pose>
+      <link name="tote">
+        <collision name="collision"><geometry><box><size>0.45 0.32 0.24</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.45 0.32 0.24</size></box></geometry>
+          <material><diffuse>0.98 0.72 0.24 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="obstacle_zone_marker">
+      <static>true</static>
+      <pose>5 0 0.01 0 0 0</pose>
+      <link name="zone">
+        <visual name="visual">
+          <geometry><box><size>0.8 1.5 0.02</size></box></geometry>
+          <material><diffuse>0.7 0.2 0.16 0.35</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
+

@@ -1,0 +1,10 @@
+string operation
+string tote_id
+string station_id
+---
+bool success
+string message
+---
+string state
+float64 progress
+
