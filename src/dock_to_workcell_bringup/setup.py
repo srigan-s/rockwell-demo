@@ -20,5 +20,10 @@ setup(
     maintainer_email="demo@example.com",
     description="Launch package for dock_to_workcell.",
     license="MIT",
+    entry_points={
+        "console_scripts": [
+            "arm_motion_demo = dock_to_workcell_bringup.arm_motion_demo:main",
+            "mobile_task_demo = dock_to_workcell_bringup.mobile_task_demo:main",
+        ],
+    },
 )
-

@@ -16,7 +16,11 @@ def generate_launch_description():
     return LaunchDescription(
         [
             DeclareLaunchArgument("headless", default_value="false"),
-            DeclareLaunchArgument("start_nav2", default_value="true"),
+            DeclareLaunchArgument("start_nav2", default_value="false"),
+            DeclareLaunchArgument("simple_demo", default_value="false"),
+            DeclareLaunchArgument("simple_dropoff_demo", default_value="false"),
+            DeclareLaunchArgument("drive_path_demo", default_value="true"),
+            DeclareLaunchArgument("scripted_two_drop_demo", default_value="true"),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(simulation_launch),
                 launch_arguments={
@@ -24,8 +28,11 @@ def generate_launch_description():
                     "enable_faults": "false",
                     "auto_start": "true",
                     "start_nav2": LaunchConfiguration("start_nav2"),
+                    "simple_demo": LaunchConfiguration("simple_demo"),
+                    "simple_dropoff_demo": LaunchConfiguration("simple_dropoff_demo"),
+                    "drive_path_demo": LaunchConfiguration("drive_path_demo"),
+                    "scripted_two_drop_demo": LaunchConfiguration("scripted_two_drop_demo"),
                 }.items(),
             ),
         ]
     )
-

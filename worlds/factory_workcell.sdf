@@ -20,13 +20,166 @@
 
     <model name="factory_floor">
       <static>true</static>
+      <pose>3 0 0 0 0 0</pose>
       <link name="floor">
         <collision name="collision">
-          <geometry><box><size>10 6 0.05</size></box></geometry>
+          <geometry><box><size>12 7 0.05</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>10 6 0.05</size></box></geometry>
+          <geometry><box><size>12 7 0.05</size></box></geometry>
           <material><diffuse>0.52 0.55 0.57 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="safety_perimeter">
+      <static>true</static>
+      <pose>3 0 0.12 0 0 0</pose>
+      <link name="rails">
+        <collision name="north_collision">
+          <pose>0 3.55 0 0 0 0</pose>
+          <geometry><box><size>12.2 0.12 0.24</size></box></geometry>
+        </collision>
+        <visual name="north_rail">
+          <pose>0 3.55 0 0 0 0</pose>
+          <geometry><box><size>12.2 0.12 0.24</size></box></geometry>
+          <material><diffuse>0.72 0.07 0.12 1</diffuse></material>
+        </visual>
+        <collision name="south_collision">
+          <pose>0 -3.55 0 0 0 0</pose>
+          <geometry><box><size>12.2 0.12 0.24</size></box></geometry>
+        </collision>
+        <visual name="south_rail">
+          <pose>0 -3.55 0 0 0 0</pose>
+          <geometry><box><size>12.2 0.12 0.24</size></box></geometry>
+          <material><diffuse>0.72 0.07 0.12 1</diffuse></material>
+        </visual>
+        <collision name="east_collision">
+          <pose>6.1 0 0 0 0 0</pose>
+          <geometry><box><size>0.12 7.2 0.24</size></box></geometry>
+        </collision>
+        <visual name="east_rail">
+          <pose>6.1 0 0 0 0 0</pose>
+          <geometry><box><size>0.12 7.2 0.24</size></box></geometry>
+          <material><diffuse>0.72 0.07 0.12 1</diffuse></material>
+        </visual>
+        <collision name="west_collision">
+          <pose>-6.1 0 0 0 0 0</pose>
+          <geometry><box><size>0.12 7.2 0.24</size></box></geometry>
+        </collision>
+        <visual name="west_rail">
+          <pose>-6.1 0 0 0 0 0</pose>
+          <geometry><box><size>0.12 7.2 0.24</size></box></geometry>
+          <material><diffuse>0.72 0.07 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="mission_route_marking">
+      <static>true</static>
+      <pose>0 0 0.031 0 0 0</pose>
+      <link name="route">
+        <visual name="route_start_clearance">
+          <pose>0.225 -0.275 0 0 0 -0.885</pose>
+          <geometry><box><size>0.71 0.06 0.01</size></box></geometry>
+          <material><diffuse>1.0 0.78 0.12 1</diffuse></material>
+        </visual>
+        <visual name="route_lower_lane_entry">
+          <pose>0.975 -0.65 0 0 0 -0.188</pose>
+          <geometry><box><size>1.07 0.06 0.01</size></box></geometry>
+          <material><diffuse>1.0 0.78 0.12 1</diffuse></material>
+        </visual>
+        <visual name="route_lower_lane">
+          <pose>2.875 -0.825 0 0 0 -0.0545</pose>
+          <geometry><box><size>2.75 0.06 0.01</size></box></geometry>
+          <material><diffuse>1.0 0.78 0.12 1</diffuse></material>
+        </visual>
+        <visual name="route_obstacle_bypass">
+          <pose>4.50 0.225 0 0 0 1.352</pose>
+          <geometry><box><size>2.31 0.06 0.01</size></box></geometry>
+          <material><diffuse>1.0 0.78 0.12 1</diffuse></material>
+        </visual>
+        <visual name="route_final_approach">
+          <pose>5.00 1.35 0 0 0 0</pose>
+          <geometry><box><size>0.50 0.06 0.01</size></box></geometry>
+          <material><diffuse>1.0 0.78 0.12 1</diffuse></material>
+        </visual>
+        <visual name="drop_zone_ring_front">
+          <pose>6.20 1.35 0 0 0 0</pose>
+          <geometry><box><size>0.8 0.06 0.01</size></box></geometry>
+          <material><diffuse>0.08 0.28 1.0 1</diffuse></material>
+        </visual>
+        <visual name="drop_zone_ring_side">
+          <pose>6.20 1.35 0 0 0 1.5708</pose>
+          <geometry><box><size>0.8 0.06 0.01</size></box></geometry>
+          <material><diffuse>0.08 0.28 1.0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="simple_demo_receiving_box">
+      <static>true</static>
+      <pose>0.95 0 0.37 0 0 0</pose>
+      <link name="box">
+        <visual name="bottom">
+          <geometry><box><size>0.56 0.42 0.04</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+        <visual name="left_wall">
+          <pose>0 0.23 0.17 0 0 0</pose>
+          <geometry><box><size>0.56 0.04 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="right_wall">
+          <pose>0 -0.23 0.17 0 0 0</pose>
+          <geometry><box><size>0.56 0.04 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="front_wall">
+          <pose>-0.30 0 0.17 0 0 0</pose>
+          <geometry><box><size>0.04 0.42 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="back_wall">
+          <pose>0.30 0 0.17 0 0 0</pose>
+          <geometry><box><size>0.04 0.42 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="red_front_label">
+          <pose>-0.323 0 0.19 0 0 0</pose>
+          <geometry><box><size>0.01 0.28 0.14</size></box></geometry>
+          <material><diffuse>0.72 0.07 0.12 1</diffuse></material>
+        </visual>
+        <visual name="front_left_leg">
+          <pose>-0.20 0.15 -0.185 0 0 0</pose>
+          <geometry><box><size>0.045 0.045 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+        <visual name="front_right_leg">
+          <pose>-0.20 -0.15 -0.185 0 0 0</pose>
+          <geometry><box><size>0.045 0.045 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+        <visual name="back_left_leg">
+          <pose>0.20 0.15 -0.185 0 0 0</pose>
+          <geometry><box><size>0.045 0.045 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+        <visual name="back_right_leg">
+          <pose>0.20 -0.15 -0.185 0 0 0</pose>
+          <geometry><box><size>0.045 0.045 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="simple_demo_received_payload">
+      <static>true</static>
+      <pose>0.95 0 0.44 0 0 0</pose>
+      <link name="tote">
+        <visual name="visual">
+          <geometry><box><size>0.24 0.16 0.10</size></box></geometry>
+          <material><diffuse>0.98 0.72 0.24 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -59,15 +212,92 @@
       </link>
     </model>
 
-    <model name="assembly_workcell">
+    <model name="workcell_raised_receiving_box">
       <static>true</static>
-      <pose>7 2.1 0.45 0 0 0</pose>
-      <link name="station">
-        <collision name="collision"><geometry><box><size>1.4 0.5 0.9</size></box></geometry></collision>
-        <visual name="visual">
-          <geometry><box><size>1.4 0.5 0.9</size></box></geometry>
-          <material><diffuse>0.38 0.42 0.22 1</diffuse></material>
+      <pose>6.20 1.35 0.37 0 0 0</pose>
+      <link name="box">
+        <visual name="bottom">
+          <geometry><box><size>0.78 0.58 0.04</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
         </visual>
+        <visual name="left_wall">
+          <pose>0 0.31 0.17 0 0 0</pose>
+          <geometry><box><size>0.78 0.04 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="right_wall">
+          <pose>0 -0.31 0.17 0 0 0</pose>
+          <geometry><box><size>0.78 0.04 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="front_wall">
+          <pose>-0.41 0 0.17 0 0 0</pose>
+          <geometry><box><size>0.04 0.58 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="back_wall">
+          <pose>0.41 0 0.17 0 0 0</pose>
+          <geometry><box><size>0.04 0.58 0.34</size></box></geometry>
+          <material><diffuse>0.12 0.27 0.40 1</diffuse></material>
+        </visual>
+        <visual name="front_label">
+          <pose>-0.435 0 0.19 0 0 0</pose>
+          <geometry><box><size>0.01 0.42 0.12</size></box></geometry>
+          <material><diffuse>0.72 0.07 0.12 1</diffuse></material>
+        </visual>
+        <visual name="front_left_leg">
+          <pose>-0.30 0.22 -0.185 0 0 0</pose>
+          <geometry><box><size>0.055 0.055 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+        <visual name="front_right_leg">
+          <pose>-0.30 -0.22 -0.185 0 0 0</pose>
+          <geometry><box><size>0.055 0.055 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+        <visual name="back_left_leg">
+          <pose>0.30 0.22 -0.185 0 0 0</pose>
+          <geometry><box><size>0.055 0.055 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+        <visual name="back_right_leg">
+          <pose>0.30 -0.22 -0.185 0 0 0</pose>
+          <geometry><box><size>0.055 0.055 0.37</size></box></geometry>
+          <material><diffuse>0.16 0.32 0.46 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rockwell_automation_sign">
+      <static>true</static>
+      <pose>8.15 0.55 1.45 0 0 1.5708</pose>
+      <link name="sign">
+        <visual name="white_logo_panel">
+          <geometry><box><size>3.2 0.04 1.0</size></box></geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <pbr>
+              <metal>
+                <albedo_map>file://worlds/media/rockwell.jpg</albedo_map>
+                <roughness>0.8</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="red_header_bar">
+          <pose>0 -0.025 0.55 0 0 0</pose>
+          <geometry><box><size>3.3 0.035 0.08</size></box></geometry>
+          <material><diffuse>0.73 0.05 0.12 1</diffuse></material>
+        </visual>
+        <visual name="red_footer_bar">
+          <pose>0 -0.025 -0.55 0 0 0</pose>
+          <geometry><box><size>3.3 0.035 0.08</size></box></geometry>
+          <material><diffuse>0.73 0.05 0.12 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>3.2 0.04 1.0</size></box></geometry>
+        </collision>
       </link>
     </model>
 
@@ -75,6 +305,11 @@
       <static>true</static>
       <pose>7 1.78 0.82 0 0 0</pose>
       <link name="tag">
+        <visual name="stand">
+          <pose>0 0 -0.41 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.82</size></box></geometry>
+          <material><diffuse>0.20 0.22 0.24 1</diffuse></material>
+        </visual>
         <visual name="panel">
           <geometry><box><size>0.34 0.02 0.34</size></box></geometry>
           <material><diffuse>1 1 1 1</diffuse></material>
@@ -83,17 +318,6 @@
           <pose>0 -0.012 0 0 0 0</pose>
           <geometry><box><size>0.10 0.01 0.25</size></box></geometry>
           <material><diffuse>0 0 0 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-
-    <model name="tote_001">
-      <pose>2.8 0.2 0.18 0 0 0</pose>
-      <link name="tote">
-        <collision name="collision"><geometry><box><size>0.45 0.32 0.24</size></box></geometry></collision>
-        <visual name="visual">
-          <geometry><box><size>0.45 0.32 0.24</size></box></geometry>
-          <material><diffuse>0.98 0.72 0.24 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -110,4 +334,3 @@
     </model>
   </world>
 </sdf>
-

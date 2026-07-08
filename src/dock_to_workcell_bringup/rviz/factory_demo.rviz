@@ -31,10 +31,10 @@ Visualization Manager:
       Topic:
         Value: /docking/target_pose
   Enabled: true
-  Fixed Frame: map
+  Fixed Frame: odom
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: map
+    Fixed Frame: odom
   Tools:
     - Class: rviz_default_plugins/Interact
     - Class: rviz_default_plugins/MoveCamera
@@ -52,4 +52,3 @@ Visualization Manager:
 Window Geometry:
   Height: 900
   Width: 1400
-

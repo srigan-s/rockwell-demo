@@ -2,7 +2,7 @@ task_orchestrator:
   ros__parameters:
     auto_start: true
     allow_mock_navigation: true
-    mock_navigation_duration_sec: 2.0
+    mock_navigation_duration_sec: 18.0
     mission_id: "demo_tote_delivery"
     event_log_root: "logs"
     pickup_station_id: "pickup_dock"
@@ -16,7 +16,6 @@ task_orchestrator:
       y: 0.0
       yaw: 0.0
     workcell_pose:
-      x: 7.0
-      y: 2.0
+      x: 5.55
+      y: 1.22
       yaw: 1.5708
-

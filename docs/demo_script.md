@@ -2,7 +2,7 @@
 
 ## Opening
 
-This project demonstrates an industrial tote-delivery workflow rather than a basic navigation demo. The robot starts at home, navigates to inventory, docks to a marked station, simulates a tote pick, travels to an assembly workcell, docks again, and places the tote.
+This project demonstrates an industrial mobile-manipulation workflow in a factory scene. The default Gazebo demo is intentionally scripted and interview-safe: the arm drops a yellow payload into the nearby raised blue box, the robot follows the yellow path, and the arm repeats the drop into the raised workcell box.
 
 ## Normal Mission
 
@@ -12,7 +12,7 @@ Start the demo:
 ros2 launch dock_to_workcell_bringup demo_normal.launch.py
 ```
 
-Point out the mission state topic, Nav2 path when available, docking action state, manipulation progress, and the event log under `logs/`.
+Point out the factory workcell, route markings, Rockwell Automation sign, the first raised-box drop, the mobile base following the yellow route, and the second drop into the raised workcell box. The default launch uses a lightweight scripted path so the visual demo does not depend on Nav2 being installed.
 
 ## Fault Recovery Preview
 

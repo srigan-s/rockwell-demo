@@ -17,27 +17,39 @@
   </link>
 
   <link name="left_wheel">
-    <visual><geometry><cylinder radius="0.11" length="0.05"/></geometry></visual>
-    <collision><geometry><cylinder radius="0.11" length="0.05"/></geometry></collision>
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.11" length="0.05"/></geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.11" length="0.05"/></geometry>
+    </collision>
     <inertial><mass value="1"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/></inertial>
   </link>
   <joint name="left_wheel_joint" type="continuous">
     <parent link="base_link"/>
     <child link="left_wheel"/>
-    <origin xyz="0 0.27 0.11" rpy="1.5708 0 0"/>
-    <axis xyz="0 0 1"/>
+    <origin xyz="0 0.27 0.11"/>
+    <axis xyz="0 1 0"/>
   </joint>
 
   <link name="right_wheel">
-    <visual><geometry><cylinder radius="0.11" length="0.05"/></geometry></visual>
-    <collision><geometry><cylinder radius="0.11" length="0.05"/></geometry></collision>
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.11" length="0.05"/></geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.11" length="0.05"/></geometry>
+    </collision>
     <inertial><mass value="1"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/></inertial>
   </link>
   <joint name="right_wheel_joint" type="continuous">
     <parent link="base_link"/>
     <child link="right_wheel"/>
-    <origin xyz="0 -0.27 0.11" rpy="1.5708 0 0"/>
-    <axis xyz="0 0 1"/>
+    <origin xyz="0 -0.27 0.11"/>
+    <axis xyz="0 1 0"/>
   </joint>
 
   <link name="lidar_link">
@@ -65,16 +77,188 @@
     <origin xyz="0.38 0 0.36"/>
   </joint>
 
-  <link name="payload_marker">
+  <link name="arm_base_link">
     <visual>
-      <origin xyz="0 0 0.34"/>
-      <geometry><box size="0.36 0.28 0.08"/></geometry>
-      <material name="payload_orange"><color rgba="0.95 0.58 0.18 1"/></material>
+      <geometry><cylinder radius="0.11" length="0.10"/></geometry>
+      <material name="arm_yellow"><color rgba="0.95 0.72 0.14 1"/></material>
     </visual>
+    <collision><geometry><cylinder radius="0.11" length="0.10"/></geometry></collision>
+    <inertial><mass value="2"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/></inertial>
   </link>
-  <joint name="payload_marker_joint" type="fixed">
+  <joint name="arm_base_joint" type="fixed">
     <parent link="base_link"/>
-    <child link="payload_marker"/>
+    <child link="arm_base_link"/>
+    <origin xyz="-0.14 0 0.36"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <visual>
+      <origin rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.08" length="0.18"/></geometry>
+      <material name="joint_dark"><color rgba="0.08 0.09 0.10 1"/></material>
+    </visual>
+    <collision>
+      <origin rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.08" length="0.18"/></geometry>
+    </collision>
+    <inertial><mass value="1.2"/><inertia ixx="0.006" ixy="0" ixz="0" iyy="0.006" iyz="0" izz="0.006"/></inertial>
+  </link>
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="arm_base_link"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0 0 0.10"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.75" upper="0.95" effort="40" velocity="1.5"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <visual>
+      <origin xyz="0.21 0 0"/>
+      <geometry><box size="0.42 0.08 0.08"/></geometry>
+      <material name="arm_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0.21 0 0"/>
+      <geometry><box size="0.42 0.08 0.08"/></geometry>
+    </collision>
+    <inertial><mass value="1.6"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.03" iyz="0" izz="0.03"/></inertial>
+  </link>
+  <joint name="upper_arm_joint" type="fixed">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0.04 0 0.04" rpy="0 -0.55 0"/>
+  </joint>
+
+  <link name="elbow_link">
+    <visual>
+      <origin rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.065" length="0.14"/></geometry>
+      <material name="joint_dark"/>
+    </visual>
+    <collision>
+      <origin rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.065" length="0.14"/></geometry>
+    </collision>
+    <inertial><mass value="0.8"/><inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/></inertial>
+  </link>
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="elbow_link"/>
+    <origin xyz="0.42 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.20" upper="1.10" effort="35" velocity="1.8"/>
+  </joint>
+
+  <link name="forearm_link">
+    <visual>
+      <origin xyz="0.17 0 0"/>
+      <geometry><box size="0.34 0.065 0.065"/></geometry>
+      <material name="arm_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0.17 0 0"/>
+      <geometry><box size="0.34 0.065 0.065"/></geometry>
+    </collision>
+    <inertial><mass value="1.1"/><inertia ixx="0.006" ixy="0" ixz="0" iyy="0.018" iyz="0" izz="0.018"/></inertial>
+  </link>
+  <joint name="forearm_joint" type="fixed">
+    <parent link="elbow_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0.03 0 0" rpy="0 0.82 0"/>
+  </joint>
+
+  <link name="wrist_link">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.14"/></geometry>
+      <material name="joint_dark"/>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.14"/></geometry>
+    </collision>
+    <inertial><mass value="0.5"/><inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/></inertial>
+  </link>
+  <joint name="wrist_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_link"/>
+    <origin xyz="0.34 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.2" upper="1.2" effort="12" velocity="2.5"/>
+  </joint>
+
+  <link name="gripper_palm_link">
+    <visual>
+      <origin xyz="0.045 0 0"/>
+      <geometry><box size="0.09 0.18 0.055"/></geometry>
+      <material name="gripper_gray"><color rgba="0.42 0.45 0.48 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.045 0 0"/>
+      <geometry><box size="0.09 0.18 0.055"/></geometry>
+    </collision>
+    <inertial><mass value="0.45"/><inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/></inertial>
+  </link>
+  <joint name="gripper_palm_joint" type="fixed">
+    <parent link="wrist_link"/>
+    <child link="gripper_palm_link"/>
+    <origin xyz="0.06 0 0"/>
+  </joint>
+
+  <link name="left_gripper_finger">
+    <visual>
+      <origin xyz="0.09 0 0"/>
+      <geometry><box size="0.16 0.035 0.035"/></geometry>
+      <material name="gripper_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.09 0 0"/>
+      <geometry><box size="0.16 0.035 0.035"/></geometry>
+    </collision>
+    <inertial><mass value="0.12"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="left_gripper_finger_joint" type="prismatic">
+    <parent link="gripper_palm_link"/>
+    <child link="left_gripper_finger"/>
+    <origin xyz="0.09 0.065 -0.005"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.045" effort="5" velocity="0.08"/>
+  </joint>
+
+  <link name="right_gripper_finger">
+    <visual>
+      <origin xyz="0.09 0 0"/>
+      <geometry><box size="0.16 0.035 0.035"/></geometry>
+      <material name="gripper_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.09 0 0"/>
+      <geometry><box size="0.16 0.035 0.035"/></geometry>
+    </collision>
+    <inertial><mass value="0.12"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="right_gripper_finger_joint" type="prismatic">
+    <parent link="gripper_palm_link"/>
+    <child link="right_gripper_finger"/>
+    <origin xyz="0.09 -0.065 -0.005"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.045" effort="5" velocity="0.08"/>
+  </joint>
+
+  <link name="carried_tote_link">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry><box size="0.24 0.16 0.10"/></geometry>
+      <material name="payload_yellow"><color rgba="0.98 0.72 0.24 1"/></material>
+    </visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+  </link>
+  <joint name="carried_tote_drop_joint" type="prismatic">
+    <parent link="gripper_palm_link"/>
+    <child link="carried_tote_link"/>
+    <origin xyz="0.23 0 -0.065"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0.0" upper="1.90" effort="8" velocity="1.0"/>
   </joint>
 
   <gazebo>
@@ -89,6 +273,48 @@
       <child_frame_id>base_link</child_frame_id>
     </plugin>
     <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>shoulder_joint</joint_name>
+      <topic>/arm/shoulder_position</topic>
+      <p_gain>45.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>4.0</d_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>elbow_joint</joint_name>
+      <topic>/arm/elbow_position</topic>
+      <p_gain>42.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>3.5</d_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>wrist_joint</joint_name>
+      <topic>/arm/wrist_position</topic>
+      <p_gain>20.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>1.5</d_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_gripper_finger_joint</joint_name>
+      <topic>/arm/left_finger_position</topic>
+      <p_gain>80.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>2.0</d_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_gripper_finger_joint</joint_name>
+      <topic>/arm/right_finger_position</topic>
+      <p_gain>80.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>2.0</d_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>carried_tote_drop_joint</joint_name>
+      <topic>/arm/tote_drop_position</topic>
+      <p_gain>65.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>2.0</d_gain>
+    </plugin>
   </gazebo>
 
   <gazebo reference="lidar_link">
@@ -114,4 +340,3 @@
     </sensor>
   </gazebo>
 </robot>
-

@@ -54,6 +54,7 @@ Phase 2 and Phase 3 will add health, telemetry, faults, and real/fallback marker
 Native Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic:
 
 ```bash
+cd /mnt/c/Users/sriga/rockwell-demo
 source /opt/ros/jazzy/setup.bash
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
@@ -61,6 +62,8 @@ colcon build --symlink-install
 source install/setup.bash
 ros2 launch dock_to_workcell_bringup demo_normal.launch.py
 ```
+
+The default `demo_normal.launch.py` view is the interview demo: Gazebo loads the factory workcell, the arm drops a small yellow payload into the nearby raised blue box, the robot follows the yellow route, and the arm repeats the same lift/open/drop motion into the raised workcell box.
 
 Headless simulation:
 
@@ -92,7 +95,9 @@ GUI rendering is environment-dependent. Gazebo/RViz GUI is easiest from a native
 
 | Demo | Command | Status |
 | --- | --- | --- |
-| Normal mission | `ros2 launch dock_to_workcell_bringup demo_normal.launch.py` | Phase 1 |
+| Interview two-drop demo | `ros2 launch dock_to_workcell_bringup demo_normal.launch.py` | First raised-box drop, yellow-path drive, and workcell raised-box drop-off |
+| Arm-only fallback | `ros2 launch dock_to_workcell_bringup demo_normal.launch.py scripted_two_drop_demo:=false simple_demo:=true simple_dropoff_demo:=true drive_path_demo:=false` | Stationary arm lift, open, and box drop-off loop |
+| Full orchestrator visual | `ros2 launch dock_to_workcell_bringup demo_normal.launch.py scripted_two_drop_demo:=false simple_demo:=false simple_dropoff_demo:=false drive_path_demo:=true` | Original orchestrator-driven mission path |
 | Dynamic-obstacle recovery | `ros2 launch dock_to_workcell_bringup demo_fault_recovery.launch.py` | Phase 2 target |
 | Camera-dropout safety | Planned launch/config toggle | Phase 3 target |
 | Manipulation retry | Configurable action-server parameter | Phase 1 hook, Phase 2 telemetry |
